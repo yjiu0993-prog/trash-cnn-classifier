@@ -1,0 +1,17 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Full TrashNet dataset (1,486 images, ~25.8 MB; kept out of Git, see README for setup)
+data/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
