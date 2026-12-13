@@ -1,0 +1,1765 @@
+{
+  "environment": {
+    "os": "Windows 11 (10.0.26200)",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "python": "3.12.16",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6"
+  },
+  "model_summary": {
+    "name": "TrashCNN (3-Conv Lightweight CNN)",
+    "total_params": 159523,
+    "layers": [
+      {
+        "layer": "Input",
+        "shape": "3×96×96 → 3×96×96",
+        "kernel": "--",
+        "stride": "--",
+        "padding": "--",
+        "channels": "3",
+        "act": "--",
+        "params": "--"
+      },
+      {
+        "layer": "Conv 1 + BN 1",
+        "shape": "3×96×96 → 32×96×96",
+        "kernel": "3×3",
+        "stride": "1",
+        "padding": "1",
+        "channels": "32",
+        "act": "ReLU",
+        "params": "928"
+      },
+      {
+        "layer": "Pool 1 (MaxPool)",
+        "shape": "32×96×96 → 32×48×48",
+        "kernel": "2×2",
+        "stride": "2",
+        "padding": "0",
+        "channels": "32",
+        "act": "--",
+        "params": "0"
+      },
+      {
+        "layer": "Conv 2 + BN 2",
+        "shape": "32×48×48 → 64×48×48",
+        "kernel": "3×3",
+        "stride": "1",
+        "padding": "1",
+        "channels": "64",
+        "act": "ReLU",
+        "params": "18,560"
+      },
+      {
+        "layer": "Pool 2 (MaxPool)",
+        "shape": "64×48×48 → 64×24×24",
+        "kernel": "2×2",
+        "stride": "2",
+        "padding": "0",
+        "channels": "64",
+        "act": "--",
+        "params": "0"
+      },
+      {
+        "layer": "Conv 3 + BN 3",
+        "shape": "64×24×24 → 128×24×24",
+        "kernel": "3×3",
+        "stride": "1",
+        "padding": "1",
+        "channels": "128",
+        "act": "ReLU",
+        "params": "73,984"
+      },
+      {
+        "layer": "Pool 3 (MaxPool)",
+        "shape": "128×24×24 → 128×12×12",
+        "kernel": "2×2",
+        "stride": "2",
+        "padding": "0",
+        "channels": "128",
+        "act": "--",
+        "params": "0"
+      },
+      {
+        "layer": "AdaptiveAvgPool + Flatten",
+        "shape": "128×12×12 → 512",
+        "kernel": "输出2×2",
+        "stride": "--",
+        "padding": "--",
+        "channels": "512",
+        "act": "--",
+        "params": "0"
+      },
+      {
+        "layer": "Dropout 1 + FC 1",
+        "shape": "512 → 128",
+        "kernel": "--",
+        "stride": "--",
+        "padding": "--",
+        "channels": "128",
+        "act": "ReLU",
+        "params": "65,664"
+      },
+      {
+        "layer": "Dropout 2 + Output",
+        "shape": "128 → 3",
+        "kernel": "--",
+        "stride": "--",
+        "padding": "--",
+        "channels": "3",
+        "act": "Softmax（推理）",
+        "params": "387"
+      }
+    ]
+  },
+  "best_group": "group_b",
+  "deployed_checkpoint": "checkpoints\\best_trash_cnn.pth",
+  "split_stats": {
+    "metal": {
+      "total": 410,
+      "train": 287,
+      "val": 61,
+      "test": 62
+    },
+    "paper": {
+      "total": 594,
+      "train": 416,
+      "val": 89,
+      "test": 89
+    },
+    "plastic": {
+      "total": 482,
+      "train": 337,
+      "val": 72,
+      "test": 73
+    },
+    "total": {
+      "total": 1486,
+      "train": 1040,
+      "val": 222,
+      "test": 224
+    }
+  },
+  "group_a": {
+    "config": {
+      "name": "group_a",
+      "label": "参数组A（基线组）",
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "epochs": 20,
+      "batch_size": 32,
+      "weight_decay": 0.0,
+      "augment": false,
+      "use_scheduler": false,
+      "dropout": 0.2,
+      "seed": 42,
+      "diff_note": "基线配置：固定学习率 1e-3，无训练集数据增强、无权重衰减（weight_decay=0），Dropout=0.2，训练 20 轮"
+    },
+    "elapsed_sec": 27.55,
+    "best_epoch": 15,
+    "checkpoint": "checkpoints\\best_group_a.pth",
+    "split_stats": {
+      "metal": {
+        "total": 410,
+        "train": 287,
+        "val": 61,
+        "test": 62
+      },
+      "paper": {
+        "total": 594,
+        "train": 416,
+        "val": 89,
+        "test": 89
+      },
+      "plastic": {
+        "total": 482,
+        "train": 337,
+        "val": 72,
+        "test": 73
+      },
+      "total": {
+        "total": 1486,
+        "train": 1040,
+        "val": 222,
+        "test": 224
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "lr": 0.001,
+        "train_loss": 0.8302,
+        "val_loss": 0.9908,
+        "val_accuracy": 0.5315,
+        "val_macro_p": 0.6078,
+        "val_macro_r": 0.5528,
+        "val_macro_f1": 0.4999
+      },
+      {
+        "epoch": 2,
+        "lr": 0.001,
+        "train_loss": 0.663,
+        "val_loss": 0.5702,
+        "val_accuracy": 0.7703,
+        "val_macro_p": 0.7703,
+        "val_macro_r": 0.764,
+        "val_macro_f1": 0.7654
+      },
+      {
+        "epoch": 3,
+        "lr": 0.001,
+        "train_loss": 0.5431,
+        "val_loss": 0.5857,
+        "val_accuracy": 0.7658,
+        "val_macro_p": 0.781,
+        "val_macro_r": 0.7827,
+        "val_macro_f1": 0.7643
+      },
+      {
+        "epoch": 4,
+        "lr": 0.001,
+        "train_loss": 0.5034,
+        "val_loss": 0.4783,
+        "val_accuracy": 0.7928,
+        "val_macro_p": 0.7901,
+        "val_macro_r": 0.7913,
+        "val_macro_f1": 0.7906
+      },
+      {
+        "epoch": 5,
+        "lr": 0.001,
+        "train_loss": 0.4682,
+        "val_loss": 0.6835,
+        "val_accuracy": 0.7568,
+        "val_macro_p": 0.8109,
+        "val_macro_r": 0.7345,
+        "val_macro_f1": 0.7503
+      },
+      {
+        "epoch": 6,
+        "lr": 0.001,
+        "train_loss": 0.4379,
+        "val_loss": 0.6578,
+        "val_accuracy": 0.7477,
+        "val_macro_p": 0.8213,
+        "val_macro_r": 0.7168,
+        "val_macro_f1": 0.7251
+      },
+      {
+        "epoch": 7,
+        "lr": 0.001,
+        "train_loss": 0.4029,
+        "val_loss": 0.4142,
+        "val_accuracy": 0.8288,
+        "val_macro_p": 0.8273,
+        "val_macro_r": 0.8333,
+        "val_macro_f1": 0.8292
+      },
+      {
+        "epoch": 8,
+        "lr": 0.001,
+        "train_loss": 0.3572,
+        "val_loss": 0.5658,
+        "val_accuracy": 0.7748,
+        "val_macro_p": 0.8192,
+        "val_macro_r": 0.7521,
+        "val_macro_f1": 0.7661
+      },
+      {
+        "epoch": 9,
+        "lr": 0.001,
+        "train_loss": 0.3818,
+        "val_loss": 0.532,
+        "val_accuracy": 0.7748,
+        "val_macro_p": 0.7885,
+        "val_macro_r": 0.7872,
+        "val_macro_f1": 0.7729
+      },
+      {
+        "epoch": 10,
+        "lr": 0.001,
+        "train_loss": 0.3395,
+        "val_loss": 0.4063,
+        "val_accuracy": 0.8333,
+        "val_macro_p": 0.8301,
+        "val_macro_r": 0.8361,
+        "val_macro_f1": 0.8308
+      },
+      {
+        "epoch": 11,
+        "lr": 0.001,
+        "train_loss": 0.3645,
+        "val_loss": 0.9721,
+        "val_accuracy": 0.6171,
+        "val_macro_p": 0.7065,
+        "val_macro_r": 0.6624,
+        "val_macro_f1": 0.5905
+      },
+      {
+        "epoch": 12,
+        "lr": 0.001,
+        "train_loss": 0.3204,
+        "val_loss": 0.6213,
+        "val_accuracy": 0.7973,
+        "val_macro_p": 0.848,
+        "val_macro_r": 0.7728,
+        "val_macro_f1": 0.7812
+      },
+      {
+        "epoch": 13,
+        "lr": 0.001,
+        "train_loss": 0.2932,
+        "val_loss": 0.5678,
+        "val_accuracy": 0.8063,
+        "val_macro_p": 0.8126,
+        "val_macro_r": 0.7914,
+        "val_macro_f1": 0.7967
+      },
+      {
+        "epoch": 14,
+        "lr": 0.001,
+        "train_loss": 0.2929,
+        "val_loss": 0.4767,
+        "val_accuracy": 0.8243,
+        "val_macro_p": 0.841,
+        "val_macro_r": 0.8107,
+        "val_macro_f1": 0.8175
+      },
+      {
+        "epoch": 15,
+        "lr": 0.001,
+        "train_loss": 0.2693,
+        "val_loss": 0.4412,
+        "val_accuracy": 0.8378,
+        "val_macro_p": 0.859,
+        "val_macro_r": 0.8287,
+        "val_macro_f1": 0.8388
+      },
+      {
+        "epoch": 16,
+        "lr": 0.001,
+        "train_loss": 0.2517,
+        "val_loss": 0.5619,
+        "val_accuracy": 0.8018,
+        "val_macro_p": 0.8163,
+        "val_macro_r": 0.8119,
+        "val_macro_f1": 0.8036
+      },
+      {
+        "epoch": 17,
+        "lr": 0.001,
+        "train_loss": 0.2449,
+        "val_loss": 0.6389,
+        "val_accuracy": 0.7477,
+        "val_macro_p": 0.7757,
+        "val_macro_r": 0.7709,
+        "val_macro_f1": 0.7479
+      },
+      {
+        "epoch": 18,
+        "lr": 0.001,
+        "train_loss": 0.2489,
+        "val_loss": 0.4816,
+        "val_accuracy": 0.8378,
+        "val_macro_p": 0.8417,
+        "val_macro_r": 0.8547,
+        "val_macro_f1": 0.8388
+      },
+      {
+        "epoch": 19,
+        "lr": 0.001,
+        "train_loss": 0.2136,
+        "val_loss": 0.4843,
+        "val_accuracy": 0.8333,
+        "val_macro_p": 0.852,
+        "val_macro_r": 0.8216,
+        "val_macro_f1": 0.8306
+      },
+      {
+        "epoch": 20,
+        "lr": 0.001,
+        "train_loss": 0.2684,
+        "val_loss": 0.6841,
+        "val_accuracy": 0.7613,
+        "val_macro_p": 0.786,
+        "val_macro_r": 0.7839,
+        "val_macro_f1": 0.7613
+      }
+    ],
+    "val_final": {
+      "loss": 0.44115242845303304,
+      "metrics": {
+        "accuracy": 0.8378378378378378,
+        "macro_precision": 0.8590334044065386,
+        "macro_recall": 0.8287199061282685,
+        "macro_f1": 0.838810255779773
+      },
+      "confusion_matrix": [
+        [
+          47,
+          11,
+          3
+        ],
+        [
+          2,
+          81,
+          6
+        ],
+        [
+          1,
+          13,
+          58
+        ]
+      ],
+      "per_class": {
+        "metal": {
+          "precision": 0.94,
+          "recall": 0.7704918032786885,
+          "f1-score": 0.8468468468468469,
+          "support": 61.0
+        },
+        "paper": {
+          "precision": 0.7714285714285715,
+          "recall": 0.9101123595505618,
+          "f1-score": 0.8350515463917526,
+          "support": 89.0
+        },
+        "plastic": {
+          "precision": 0.8656716417910447,
+          "recall": 0.8055555555555556,
+          "f1-score": 0.8345323741007195,
+          "support": 72.0
+        },
+        "accuracy": 0.8378378378378378,
+        "macro avg": {
+          "precision": 0.8590334044065386,
+          "recall": 0.8287199061282685,
+          "f1-score": 0.838810255779773,
+          "support": 222.0
+        },
+        "weighted avg": {
+          "precision": 0.8483130678653066,
+          "recall": 0.8378378378378378,
+          "f1-score": 0.8381242172152047,
+          "support": 222.0
+        }
+      },
+      "misclassified": [
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic364.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9998738765716553
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal189.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.99958735704422
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal251.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.9936250448226929
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic198.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9817562103271484
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal381.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.9637013673782349
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic8.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9587676525115967
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal188.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.9532425403594971
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic370.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9151137471199036
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper237.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.907353937625885
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic111.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.8832572102546692
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic201.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.8608535528182983
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic218.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.8469725847244263
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal365.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.7915931940078735
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal216.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.7890036702156067
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal65.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.770933985710144
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic6.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.715070903301239
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper344.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.7143416404724121
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic186.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.694609522819519
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper201.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.6905384659767151
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper397.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.6903539299964905
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper31.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.684943675994873
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal383.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.6808605790138245
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic456.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.6618549823760986
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal377.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.6424208283424377
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper594.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.635967493057251
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic390.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.6039266586303711
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal44.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.5861005187034607
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper51.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.5805794596672058
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper130.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.5373887419700623
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic474.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.5200936198234558
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal33.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.4995214641094208
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal178.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.4802300035953522
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic86.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.4543763995170593
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal345.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.4320533275604248
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic69.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.39255625009536743
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal268.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.36235538125038147
+        }
+      ],
+      "num_samples": 222
+    },
+    "test_final": {
+      "loss": 0.4942612328699657,
+      "metrics": {
+        "accuracy": 0.8169642857142857,
+        "macro_precision": 0.8441910215309228,
+        "macro_recall": 0.7998340011353462,
+        "macro_f1": 0.8095128404918667
+      },
+      "confusion_matrix": [
+        [
+          45,
+          10,
+          7
+        ],
+        [
+          0,
+          88,
+          1
+        ],
+        [
+          4,
+          19,
+          50
+        ]
+      ],
+      "per_class": {
+        "metal": {
+          "precision": 0.9183673469387755,
+          "recall": 0.7258064516129032,
+          "f1-score": 0.8108108108108109,
+          "support": 62.0
+        },
+        "paper": {
+          "precision": 0.7521367521367521,
+          "recall": 0.9887640449438202,
+          "f1-score": 0.8543689320388349,
+          "support": 89.0
+        },
+        "plastic": {
+          "precision": 0.8620689655172413,
+          "recall": 0.684931506849315,
+          "f1-score": 0.7633587786259542,
+          "support": 73.0
+        },
+        "accuracy": 0.8169642857142857,
+        "macro avg": {
+          "precision": 0.8441910215309228,
+          "recall": 0.7998340011353462,
+          "f1-score": 0.8095128404918667,
+          "support": 224.0
+        },
+        "weighted avg": {
+          "precision": 0.8339731291657753,
+          "recall": 0.8169642857142857,
+          "f1-score": 0.8126531074170591,
+          "support": 224.0
+        }
+      },
+      "misclassified": [
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic460.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9987050294876099
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal37.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.996749758720398
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal97.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.9952925443649292
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic237.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9811748266220093
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal375.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.9713264107704163
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic199.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9573510885238647
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal404.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.9544426798820496
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic444.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.9194624423980713
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic124.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9172379374504089
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic383.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9097201824188232
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic450.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9029990434646606
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic280.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9003664255142212
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic231.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9002735018730164
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic7.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.8776540756225586
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal157.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.8732894659042358
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic133.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.8268709182739258
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic70.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.82279372215271
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal194.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.8213851451873779
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic154.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.8160422444343567
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal395.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.7677441239356995
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal117.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.7585155963897705
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal155.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.7275627851486206
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic464.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.7030113935470581
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal102.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.6992107033729553
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic148.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.6963012218475342
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic443.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.6930354237556458
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic416.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.6819347739219666
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal48.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.6717677116394043
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper588.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.6646655797958374
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal362.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.6198689341545105
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal90.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.6033934950828552
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic221.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.5614603757858276
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal311.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.5409454107284546
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal154.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.5317680239677429
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic352.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.519206702709198
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic110.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.5083738565444946
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal397.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.4904976189136505
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal284.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.48793235421180725
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic1.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.4487651586532593
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic79.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.4392533004283905
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic98.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.4226495027542114
+        }
+      ],
+      "num_samples": 224
+    }
+  },
+  "group_b": {
+    "config": {
+      "name": "group_b",
+      "label": "参数组B（正则优化组）",
+      "optimizer": "AdamW",
+      "lr": 0.0015,
+      "epochs": 30,
+      "batch_size": 32,
+      "weight_decay": 0.0001,
+      "augment": true,
+      "use_scheduler": true,
+      "dropout": 0.25,
+      "seed": 42,
+      "diff_note": "相对组A引入训练集数据增强（随机水平翻转/±15°旋转/轻度色彩抖动）、AdamW 权重衰减（1e-4）、余弦退火学习率调度（初始 1.5e-3 衰减至 1e-5）、Dropout=0.25 并训练 30 轮"
+    },
+    "elapsed_sec": 52.34,
+    "best_epoch": 27,
+    "checkpoint": "checkpoints\\best_group_b.pth",
+    "split_stats": {
+      "metal": {
+        "total": 410,
+        "train": 287,
+        "val": 61,
+        "test": 62
+      },
+      "paper": {
+        "total": 594,
+        "train": 416,
+        "val": 89,
+        "test": 89
+      },
+      "plastic": {
+        "total": 482,
+        "train": 337,
+        "val": 72,
+        "test": 73
+      },
+      "total": {
+        "total": 1486,
+        "train": 1040,
+        "val": 222,
+        "test": 224
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "lr": 0.0015,
+        "train_loss": 0.9411,
+        "val_loss": 0.9461,
+        "val_accuracy": 0.536,
+        "val_macro_p": 0.5151,
+        "val_macro_r": 0.5191,
+        "val_macro_f1": 0.5114
+      },
+      {
+        "epoch": 2,
+        "lr": 0.001496,
+        "train_loss": 0.8037,
+        "val_loss": 0.8432,
+        "val_accuracy": 0.5811,
+        "val_macro_p": 0.6429,
+        "val_macro_r": 0.6041,
+        "val_macro_f1": 0.5719
+      },
+      {
+        "epoch": 3,
+        "lr": 0.001484,
+        "train_loss": 0.7584,
+        "val_loss": 0.6411,
+        "val_accuracy": 0.7387,
+        "val_macro_p": 0.7554,
+        "val_macro_r": 0.722,
+        "val_macro_f1": 0.7296
+      },
+      {
+        "epoch": 4,
+        "lr": 0.001464,
+        "train_loss": 0.6899,
+        "val_loss": 0.5824,
+        "val_accuracy": 0.7477,
+        "val_macro_p": 0.7619,
+        "val_macro_r": 0.7372,
+        "val_macro_f1": 0.7422
+      },
+      {
+        "epoch": 5,
+        "lr": 0.001436,
+        "train_loss": 0.6566,
+        "val_loss": 0.7156,
+        "val_accuracy": 0.6982,
+        "val_macro_p": 0.82,
+        "val_macro_r": 0.6623,
+        "val_macro_f1": 0.6776
+      },
+      {
+        "epoch": 6,
+        "lr": 0.0014,
+        "train_loss": 0.669,
+        "val_loss": 0.8513,
+        "val_accuracy": 0.5495,
+        "val_macro_p": 0.576,
+        "val_macro_r": 0.5854,
+        "val_macro_f1": 0.5342
+      },
+      {
+        "epoch": 7,
+        "lr": 0.001358,
+        "train_loss": 0.6044,
+        "val_loss": 0.6927,
+        "val_accuracy": 0.6351,
+        "val_macro_p": 0.674,
+        "val_macro_r": 0.6676,
+        "val_macro_f1": 0.6307
+      },
+      {
+        "epoch": 8,
+        "lr": 0.001309,
+        "train_loss": 0.5447,
+        "val_loss": 0.5074,
+        "val_accuracy": 0.7883,
+        "val_macro_p": 0.8366,
+        "val_macro_r": 0.77,
+        "val_macro_f1": 0.7832
+      },
+      {
+        "epoch": 9,
+        "lr": 0.001254,
+        "train_loss": 0.5522,
+        "val_loss": 0.6837,
+        "val_accuracy": 0.7207,
+        "val_macro_p": 0.8249,
+        "val_macro_r": 0.6905,
+        "val_macro_f1": 0.7076
+      },
+      {
+        "epoch": 10,
+        "lr": 0.001193,
+        "train_loss": 0.5745,
+        "val_loss": 0.4714,
+        "val_accuracy": 0.8153,
+        "val_macro_p": 0.8484,
+        "val_macro_r": 0.8021,
+        "val_macro_f1": 0.8144
+      },
+      {
+        "epoch": 11,
+        "lr": 0.001128,
+        "train_loss": 0.5476,
+        "val_loss": 0.5216,
+        "val_accuracy": 0.7883,
+        "val_macro_p": 0.8189,
+        "val_macro_r": 0.7711,
+        "val_macro_f1": 0.7832
+      },
+      {
+        "epoch": 12,
+        "lr": 0.001058,
+        "train_loss": 0.4908,
+        "val_loss": 0.439,
+        "val_accuracy": 0.8333,
+        "val_macro_p": 0.833,
+        "val_macro_r": 0.8396,
+        "val_macro_f1": 0.8355
+      },
+      {
+        "epoch": 13,
+        "lr": 0.000985,
+        "train_loss": 0.4887,
+        "val_loss": 0.4798,
+        "val_accuracy": 0.7793,
+        "val_macro_p": 0.8076,
+        "val_macro_r": 0.7693,
+        "val_macro_f1": 0.7722
+      },
+      {
+        "epoch": 14,
+        "lr": 0.00091,
+        "train_loss": 0.496,
+        "val_loss": 0.4026,
+        "val_accuracy": 0.8423,
+        "val_macro_p": 0.8625,
+        "val_macro_r": 0.8365,
+        "val_macro_f1": 0.8407
+      },
+      {
+        "epoch": 15,
+        "lr": 0.000833,
+        "train_loss": 0.4576,
+        "val_loss": 0.4405,
+        "val_accuracy": 0.7928,
+        "val_macro_p": 0.8017,
+        "val_macro_r": 0.8004,
+        "val_macro_f1": 0.7875
+      },
+      {
+        "epoch": 16,
+        "lr": 0.000755,
+        "train_loss": 0.458,
+        "val_loss": 0.4378,
+        "val_accuracy": 0.8423,
+        "val_macro_p": 0.8458,
+        "val_macro_r": 0.8541,
+        "val_macro_f1": 0.842
+      },
+      {
+        "epoch": 17,
+        "lr": 0.000677,
+        "train_loss": 0.4297,
+        "val_loss": 0.5581,
+        "val_accuracy": 0.7477,
+        "val_macro_p": 0.7666,
+        "val_macro_r": 0.7665,
+        "val_macro_f1": 0.7492
+      },
+      {
+        "epoch": 18,
+        "lr": 0.0006,
+        "train_loss": 0.425,
+        "val_loss": 0.3686,
+        "val_accuracy": 0.8649,
+        "val_macro_p": 0.8687,
+        "val_macro_r": 0.8658,
+        "val_macro_f1": 0.8659
+      },
+      {
+        "epoch": 19,
+        "lr": 0.000525,
+        "train_loss": 0.4054,
+        "val_loss": 0.406,
+        "val_accuracy": 0.8243,
+        "val_macro_p": 0.8588,
+        "val_macro_r": 0.8112,
+        "val_macro_f1": 0.8232
+      },
+      {
+        "epoch": 20,
+        "lr": 0.000452,
+        "train_loss": 0.4281,
+        "val_loss": 0.3604,
+        "val_accuracy": 0.8514,
+        "val_macro_p": 0.8625,
+        "val_macro_r": 0.8468,
+        "val_macro_f1": 0.8521
+      },
+      {
+        "epoch": 21,
+        "lr": 0.000383,
+        "train_loss": 0.3812,
+        "val_loss": 0.3516,
+        "val_accuracy": 0.8604,
+        "val_macro_p": 0.8733,
+        "val_macro_r": 0.8585,
+        "val_macro_f1": 0.8601
+      },
+      {
+        "epoch": 22,
+        "lr": 0.000317,
+        "train_loss": 0.4056,
+        "val_loss": 0.3874,
+        "val_accuracy": 0.8649,
+        "val_macro_p": 0.8631,
+        "val_macro_r": 0.8736,
+        "val_macro_f1": 0.8657
+      },
+      {
+        "epoch": 23,
+        "lr": 0.000256,
+        "train_loss": 0.3873,
+        "val_loss": 0.3502,
+        "val_accuracy": 0.8784,
+        "val_macro_p": 0.881,
+        "val_macro_r": 0.8797,
+        "val_macro_f1": 0.8798
+      },
+      {
+        "epoch": 24,
+        "lr": 0.000201,
+        "train_loss": 0.4151,
+        "val_loss": 0.3576,
+        "val_accuracy": 0.8829,
+        "val_macro_p": 0.8815,
+        "val_macro_r": 0.8869,
+        "val_macro_f1": 0.8834
+      },
+      {
+        "epoch": 25,
+        "lr": 0.000152,
+        "train_loss": 0.3664,
+        "val_loss": 0.3825,
+        "val_accuracy": 0.8784,
+        "val_macro_p": 0.8764,
+        "val_macro_r": 0.8858,
+        "val_macro_f1": 0.8793
+      },
+      {
+        "epoch": 26,
+        "lr": 0.00011,
+        "train_loss": 0.3708,
+        "val_loss": 0.3436,
+        "val_accuracy": 0.8919,
+        "val_macro_p": 0.8902,
+        "val_macro_r": 0.8953,
+        "val_macro_f1": 0.8921
+      },
+      {
+        "epoch": 27,
+        "lr": 7.4e-05,
+        "train_loss": 0.3501,
+        "val_loss": 0.3488,
+        "val_accuracy": 0.8964,
+        "val_macro_p": 0.8944,
+        "val_macro_r": 0.9007,
+        "val_macro_f1": 0.8967
+      },
+      {
+        "epoch": 28,
+        "lr": 4.6e-05,
+        "train_loss": 0.3597,
+        "val_loss": 0.362,
+        "val_accuracy": 0.8784,
+        "val_macro_p": 0.8762,
+        "val_macro_r": 0.8849,
+        "val_macro_f1": 0.8789
+      },
+      {
+        "epoch": 29,
+        "lr": 2.6e-05,
+        "train_loss": 0.3554,
+        "val_loss": 0.3496,
+        "val_accuracy": 0.8829,
+        "val_macro_p": 0.8812,
+        "val_macro_r": 0.8877,
+        "val_macro_f1": 0.8829
+      },
+      {
+        "epoch": 30,
+        "lr": 1.4e-05,
+        "train_loss": 0.3758,
+        "val_loss": 0.3476,
+        "val_accuracy": 0.8829,
+        "val_macro_p": 0.8812,
+        "val_macro_r": 0.8877,
+        "val_macro_f1": 0.8829
+      }
+    ],
+    "val_final": {
+      "loss": 0.3487959023531493,
+      "metrics": {
+        "accuracy": 0.8963963963963963,
+        "macro_precision": 0.8944395668715247,
+        "macro_recall": 0.9007413888377234,
+        "macro_f1": 0.896708555933301
+      },
+      "confusion_matrix": [
+        [
+          58,
+          1,
+          2
+        ],
+        [
+          6,
+          78,
+          5
+        ],
+        [
+          3,
+          6,
+          63
+        ]
+      ],
+      "per_class": {
+        "metal": {
+          "precision": 0.8656716417910447,
+          "recall": 0.9508196721311475,
+          "f1-score": 0.90625,
+          "support": 61.0
+        },
+        "paper": {
+          "precision": 0.9176470588235294,
+          "recall": 0.8764044943820225,
+          "f1-score": 0.896551724137931,
+          "support": 89.0
+        },
+        "plastic": {
+          "precision": 0.9,
+          "recall": 0.875,
+          "f1-score": 0.8873239436619719,
+          "support": 72.0
+        },
+        "accuracy": 0.8963963963963963,
+        "macro avg": {
+          "precision": 0.8944395668715247,
+          "recall": 0.9007413888377234,
+          "f1-score": 0.896708555933301,
+          "support": 222.0
+        },
+        "weighted avg": {
+          "precision": 0.8976421548853507,
+          "recall": 0.8963963963963963,
+          "f1-score": 0.8962237720357561,
+          "support": 222.0
+        }
+      },
+      "misclassified": [
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic364.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.9928300976753235
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal310.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.9571342468261719
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal10.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.94659823179245
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic201.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.8665234446525574
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic198.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.8612977862358093
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper31.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.8538239598274231
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper251.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.7673786878585815
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper530.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.7229195833206177
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal189.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.6843315958976746
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper201.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.668112576007843
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic184.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.6529237627983093
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper234.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.6422690749168396
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper370.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.6185101866722107
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic111.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.5973234176635742
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic6.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.5813995003700256
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper51.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.5645709037780762
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper576.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.5546213984489441
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic8.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.5037901401519775
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper397.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.4933723509311676
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic210.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.4811944365501404
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic474.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.4764498770236969
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper594.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.4386494755744934
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper348.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.4019191861152649
+        }
+      ],
+      "num_samples": 222
+    },
+    "test_final": {
+      "loss": 0.3771361325468336,
+      "metrics": {
+        "accuracy": 0.8660714285714286,
+        "macro_precision": 0.8624241081022995,
+        "macro_recall": 0.8598269507349133,
+        "macro_f1": 0.859424858402138
+      },
+      "confusion_matrix": [
+        [
+          53,
+          4,
+          5
+        ],
+        [
+          3,
+          84,
+          2
+        ],
+        [
+          10,
+          6,
+          57
+        ]
+      ],
+      "per_class": {
+        "metal": {
+          "precision": 0.803030303030303,
+          "recall": 0.8548387096774194,
+          "f1-score": 0.828125,
+          "support": 62.0
+        },
+        "paper": {
+          "precision": 0.8936170212765957,
+          "recall": 0.9438202247191011,
+          "f1-score": 0.9180327868852459,
+          "support": 89.0
+        },
+        "plastic": {
+          "precision": 0.890625,
+          "recall": 0.7808219178082192,
+          "f1-score": 0.8321167883211679,
+          "support": 73.0
+        },
+        "accuracy": 0.8660714285714286,
+        "macro avg": {
+          "precision": 0.8624241081022995,
+          "recall": 0.8598269507349133,
+          "f1-score": 0.859424858402138,
+          "support": 224.0
+        },
+        "weighted avg": {
+          "precision": 0.8675688333995348,
+          "recall": 0.8660714285714286,
+          "f1-score": 0.8651481856260365,
+          "support": 224.0
+        }
+      },
+      "misclassified": [
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal37.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.9965893030166626
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal375.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.9945620894432068
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic460.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.8975276947021484
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic110.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.8263607621192932
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic93.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.7912764549255371
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic443.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.7609585523605347
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal404.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.7395672798156738
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic396.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.7280488610267639
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic124.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.7034528851509094
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper354.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.6866680979728699
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic352.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.6852676272392273
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic199.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.6824302077293396
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic154.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.6814446449279785
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper3.jpg",
+          "true_label": "paper",
+          "pred_label": "plastic",
+          "confidence": 0.6133854985237122
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper235.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.5928863883018494
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal48.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.5875116586685181
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic1.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.5728590488433838
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal151.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.5689650774002075
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal117.jpg",
+          "true_label": "metal",
+          "pred_label": "paper",
+          "confidence": 0.549645185470581
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal316.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.5459879636764526
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic98.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.5291582345962524
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic237.jpg",
+          "true_label": "plastic",
+          "pred_label": "paper",
+          "confidence": 0.51927250623703
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic383.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.5112391710281372
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic444.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.504026472568512
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal362.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.49102866649627686
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic280.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.48875683546066284
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\metal\\metal157.jpg",
+          "true_label": "metal",
+          "pred_label": "plastic",
+          "confidence": 0.4840365946292877
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\plastic\\plastic231.jpg",
+          "true_label": "plastic",
+          "pred_label": "metal",
+          "confidence": 0.48041263222694397
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper43.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.4690920412540436
+        },
+        {
+          "path": "D:\\ai_Workspace\\ai_big work\\data\\trashnet_3class\\paper\\paper588.jpg",
+          "true_label": "paper",
+          "pred_label": "metal",
+          "confidence": 0.45369860529899597
+        }
+      ],
+      "num_samples": 224
+    }
+  }
+}
